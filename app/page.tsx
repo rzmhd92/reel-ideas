@@ -1,20 +1,36 @@
 import Link from "next/link";
 import { APP_NAME } from "./config";
 
+const STEPS = [
+  "Paste a Reel link",
+  "Tap what caught your eye + add your twist",
+  "Pick a make-by date — it goes into your calendar",
+];
+
 export default function BoardPage() {
   return (
     <main className="screen">
-      <h1 className="title">{APP_NAME}</h1>
+      <p className="app-name">{APP_NAME}</p>
 
-      <section className="empty">
-        <p>
-          Paste a Reel you saved, note what caught your eye and your twist, and pick a make-by date
-          that goes straight into your phone calendar.
-        </p>
+      <section className="content">
+        <h1 className="headline">Turn saved Reels into Reels you actually make</h1>
+
+        <ol className="steps">
+          {STEPS.map((text, i) => (
+            <li key={text} className="step">
+              <span className="step-num" aria-hidden="true">
+                {i + 1}
+              </span>
+              <span className="step-text">{text}</span>
+            </li>
+          ))}
+        </ol>
+
+        <p className="fine-print">No sign-up. Your board is private to your link.</p>
       </section>
 
       <div className="bottom-bar">
-        <Link href="/add" className="btn-primary">
+        <Link href="/add" className="btn-main">
           + Add a Reel
         </Link>
       </div>

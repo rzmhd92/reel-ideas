@@ -6,7 +6,7 @@ export default function AddPage() {
       <Link href="/" className="back-link">
         ← Back to board
       </Link>
-      <h1 className="title">Add a Reel — coming next</h1>
+      <h1 className="page-title">Add a Reel — coming next</h1>
     </main>
   );
 }
