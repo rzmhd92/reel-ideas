@@ -186,3 +186,8 @@ h3 {
   font-size: 28px;
   line-height: 1.15;
 }
+
+button.btn-main {
+  border: 0;
+  cursor: pointer;
+}

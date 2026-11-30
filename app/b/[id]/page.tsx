@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { APP_NAME } from "./config";
+import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
+import { APP_NAME } from "@/app/config";
+import { BOARD_COOKIE, boardExists } from "@/lib/boards";
+import { RememberBoard } from "@/components/RememberBoard";
 
 const STEPS = [
   "Paste a Reel link",
@@ -7,9 +11,15 @@ const STEPS = [
   "Pick a make-by date — it goes into your calendar",
 ];
 
-export default function BoardPage() {
+export default async function BoardPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  if (!(await boardExists(id))) notFound();
+
+  const remembered = (await cookies()).get(BOARD_COOKIE)?.value;
+
   return (
     <main className="screen">
+      {remembered !== id && <RememberBoard id={id} />}
       <p className="app-name">{APP_NAME}</p>
 
       <section className="content">
@@ -30,7 +40,7 @@ export default function BoardPage() {
       </section>
 
       <div className="bottom-bar">
-        <Link href="/add" className="btn-main">
+        <Link href={`/b/${id}/add`} className="btn-main">
           + Add a Reel
         </Link>
       </div>
