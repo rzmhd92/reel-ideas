@@ -16,6 +16,10 @@ export type Idea = {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+export function isUuid(value: string): boolean {
+  return UUID.test(value);
+}
+
 export async function listIdeas(boardId: string): Promise<Idea[]> {
   const rows = await db()`
     SELECT id, reel_url, caught_eye, twist, make_by::text AS make_by, make_by_preset,

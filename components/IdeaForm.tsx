@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
-import { recordAddOpened, saveIdea, type SaveIdeaState } from "@/app/actions";
+import { recordAddOpened, saveIdea, updateIdea, type SaveIdeaState } from "@/app/actions";
 import { formatDate, type PresetDates } from "@/lib/dates";
 import { CAUGHT_EYE, TWIST_MAX, type MakeByPreset } from "@/lib/ideas-shared";
 import { parseReelLink } from "@/lib/reel-link";
@@ -13,29 +13,56 @@ const PRESETS: { key: MakeByPreset; label: string }[] = [
   { key: "picked", label: "Pick a date" },
 ];
 
-export function AddReelForm({ boardId, dates }: { boardId: string; dates: PresetDates }) {
-  const [state, formAction, pending] = useActionState<SaveIdeaState, FormData>(saveIdea, { errors: {} });
+export type IdeaFormInitial = {
+  ideaId: string;
+  reel_url: string;
+  caught_eye: string[];
+  twist: string | null;
+  make_by: string;
+  post_on: string | null;
+};
 
-  const [reelUrl, setReelUrl] = useState("");
+/** Which make-by button to preselect when editing: a preset only if it still lands on the saved date. */
+function initialPreset(initial: IdeaFormInitial | undefined, dates: PresetDates): MakeByPreset {
+  if (!initial) return "this_week";
+  if (initial.make_by === dates.thisWeek) return "this_week";
+  if (initial.make_by === dates.nextWeek) return "next_week";
+  return "picked";
+}
+
+/** Add a Reel form; with `initial` it becomes the Edit form, pre-filled. */
+export function IdeaForm({ boardId, dates, initial }: { boardId: string; dates: PresetDates; initial?: IdeaFormInitial }) {
+  const editing = initial !== undefined;
+  const [state, formAction, pending] = useActionState<SaveIdeaState, FormData>(editing ? updateIdea : saveIdea, {
+    errors: {},
+  });
+
+  const startPreset = initialPreset(initial, dates);
+  const [reelUrl, setReelUrl] = useState(initial?.reel_url ?? "");
   const [linkError, setLinkError] = useState<string | null>(null);
   const [pasteHint, setPasteHint] = useState<string | null>(null);
-  const [caughtEye, setCaughtEye] = useState<string[]>([]);
-  const [twist, setTwist] = useState("");
-  const [preset, setPreset] = useState<MakeByPreset>("this_week");
-  const [pickedDate, setPickedDate] = useState("");
-  const [showPostDate, setShowPostDate] = useState(false);
-  const [postOn, setPostOn] = useState("");
+  const [caughtEye, setCaughtEye] = useState<string[]>(initial?.caught_eye ?? []);
+  const [twist, setTwist] = useState(initial?.twist ?? "");
+  const [preset, setPreset] = useState<MakeByPreset>(startPreset);
+  const [pickedDate, setPickedDate] = useState(startPreset === "picked" && initial ? initial.make_by : "");
+  const [showPostDate, setShowPostDate] = useState(Boolean(initial?.post_on));
+  const [postOn, setPostOn] = useState(initial?.post_on ?? "");
   const [clientErrors, setClientErrors] = useState<SaveIdeaState["errors"]>({});
+
+  // An existing make-by date in the past may be kept as it is; new dates must be today or later.
+  const keptPastDate = initial && initial.make_by < dates.today ? initial.make_by : null;
+  const backHref = editing ? `/b/${boardId}/i/${initial.ideaId}` : `/b/${boardId}`;
 
   const linkRef = useRef<HTMLInputElement>(null);
   const dateRef = useRef<HTMLInputElement>(null);
   const counted = useRef(false);
 
+  // Count openings of Add a Reel only (not edits).
   useEffect(() => {
-    if (counted.current) return;
+    if (editing || counted.current) return;
     counted.current = true;
     recordAddOpened(boardId);
-  }, [boardId]);
+  }, [boardId, editing]);
 
   // Server errors take over once the server has answered.
   useEffect(() => {
@@ -87,7 +114,8 @@ export function AddReelForm({ boardId, dates }: { boardId: string; dates: Preset
     const parsed = parseReelLink(reelUrl);
     if (!parsed.ok) next.reel_url = parsed.error;
     if (preset === "picked" && !pickedDate) next.make_by = "Pick a make-by date.";
-    else if (preset === "picked" && pickedDate < dates.today) next.make_by = "Pick today or a later date.";
+    else if (preset === "picked" && pickedDate < dates.today && pickedDate !== keptPastDate)
+      next.make_by = "Pick today or a later date.";
     if (showPostDate && postOn && makeBy && postOn < makeBy) next.post_on = "Post date can't be before the make-by date.";
 
     setLinkError(next.reel_url ?? null);
@@ -103,15 +131,16 @@ export function AddReelForm({ boardId, dates }: { boardId: string; dates: Preset
   return (
     <form className="screen form-screen" onSubmit={onSubmit} noValidate>
       <header className="topbar">
-        <Link href={`/b/${boardId}`} className="back-link">
+        <Link href={backHref} className="back-link">
           Cancel
         </Link>
       </header>
 
-      <h1 className="page-title">Add a Reel</h1>
+      <h1 className="page-title">{editing ? "Edit idea" : "Add a Reel"}</h1>
 
       <div className="form-body">
         <input type="hidden" name="board_id" value={boardId} />
+        {editing && <input type="hidden" name="idea_id" value={initial.ideaId} />}
 
         {/* Reel link */}
         <div className="field">
@@ -231,7 +260,7 @@ export function AddReelForm({ boardId, dates }: { boardId: string; dates: Preset
               name="make_by"
               className={`input input-date${errors.make_by ? " input-invalid" : ""}`}
               type="date"
-              min={dates.today}
+              min={keptPastDate ?? dates.today}
               value={pickedDate}
               aria-label="Make-by date"
               onChange={(e) => {

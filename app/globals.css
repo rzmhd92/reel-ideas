@@ -669,3 +669,82 @@ button.btn-main:disabled {
   margin-left: -13px; /* the image has built-in padding; line the drop up with the headline */
   mix-blend-mode: lighten; /* its near-black background (#0A0A0A) disappears into the page background */
 }
+
+/* ---------- Idea actions: Edit, Mark as made, Delete ---------- */
+
+.topbar-split {
+  justify-content: space-between;
+  margin-top: 0;
+}
+
+.idea-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn-danger-solid {
+  min-height: var(--tap-min);
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--danger);
+  color: var(--on-accent);
+  font: 700 15px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.btn-danger-solid:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn-danger:focus-visible,
+.btn-danger-solid:focus-visible {
+  outline: 2px solid var(--heading);
+  outline-offset: 2px;
+}
+
+.confirm {
+  width: min(340px, calc(100vw - 40px));
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.confirm::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.confirm-title {
+  margin: 0;
+  color: var(--heading);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.confirm-body {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}

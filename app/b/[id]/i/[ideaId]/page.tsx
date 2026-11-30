@@ -4,7 +4,10 @@ import { boardExists } from "@/lib/boards";
 import { formatDate, todayIST } from "@/lib/dates";
 import { CAUGHT_EYE_LABEL } from "@/lib/ideas-shared";
 import { getIdea } from "@/lib/ideas";
+import { setMade } from "@/app/actions";
 import { AddToCalendar } from "@/components/AddToCalendar";
+import { DeleteIdea } from "@/components/DeleteIdea";
+import { PendingButton } from "@/components/PendingButton";
 
 export default async function IdeaPage({ params }: { params: Promise<{ id: string; ideaId: string }> }) {
   const { id, ideaId } = await params;
@@ -27,9 +30,14 @@ export default async function IdeaPage({ params }: { params: Promise<{ id: strin
 
   return (
     <main className="screen">
-      <Link href={`/b/${id}`} className="back-link">
-        ← Back to board
-      </Link>
+      <header className="topbar topbar-split">
+        <Link href={`/b/${id}`} className="back-link">
+          ← Back to board
+        </Link>
+        <Link href={`/b/${id}/i/${idea.id}/edit`} className="back-link">
+          Edit
+        </Link>
+      </header>
 
       <article className="content idea-detail">
         {idea.caught_eye.length > 0 && (
@@ -55,11 +63,29 @@ export default async function IdeaPage({ params }: { params: Promise<{ id: strin
               {idea.post_on ? formatDate(idea.post_on, today) : "Not set"}
             </dd>
           </div>
+          {idea.made_at && (
+            <div className="fact">
+              <dt>Made</dt>
+              <dd>{formatDate(idea.made_at.slice(0, 10), today)}</dd>
+            </div>
+          )}
         </dl>
 
         <a className="btn-secondary btn-block" href={idea.reel_url} target="_blank" rel="noopener noreferrer">
           Open Reel in Instagram
         </a>
+
+        <div className="idea-actions">
+          <form action={setMade}>
+            <input type="hidden" name="board_id" value={id} />
+            <input type="hidden" name="idea_id" value={idea.id} />
+            <input type="hidden" name="made" value={idea.made_at ? "0" : "1"} />
+            <PendingButton className="btn-secondary btn-block" pendingLabel="Saving…">
+              {idea.made_at ? "Mark as not made" : "Mark as made"}
+            </PendingButton>
+          </form>
+          <DeleteIdea boardId={id} ideaId={idea.id} />
+        </div>
       </article>
 
       <AddToCalendar href={`/b/${id}/i/${idea.id}/calendar.ics`} added={idea.calendar_added_at !== null} />
