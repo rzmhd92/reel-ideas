@@ -88,7 +88,7 @@ export default async function IdeaPage({ params }: { params: Promise<{ id: strin
         </div>
       </article>
 
-      <AddToCalendar href={`/b/${id}/i/${idea.id}/calendar.ics`} added={idea.calendar_added_at !== null} />
+      <AddToCalendar href={`/b/${id}/i/${idea.id}/calendar.ics`} opened={idea.calendar_added_at !== null} />
     </main>
   );
 }

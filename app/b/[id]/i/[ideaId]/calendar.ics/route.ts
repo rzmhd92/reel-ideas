@@ -5,7 +5,11 @@ import { markCalendarAdded } from "@/lib/ideas";
 
 export const dynamic = "force-dynamic";
 
-/** "Add to my Calendar": records the tap and serves the idea as an .ics file. */
+/**
+ * "Add to my Calendar": records that the .ics was opened (calendar_added_at) and serves it.
+ * Recording here keeps it to one request that the page can't interrupt. no-store so every tap
+ * reaches the server and gets a fresh file.
+ */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string; ideaId: string }> }) {
   const { id, ideaId } = await params;
   const idea = isValidBoardId(id) ? await markCalendarAdded(id, ideaId) : null;

@@ -11,7 +11,7 @@ export type Idea = {
   make_by_preset: string;
   post_on: string | null;
   made_at: string | null;
-  calendar_added_at: string | null;
+  calendar_added_at: string | null; // first time the .ics was opened (not proof the event was added)
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -42,7 +42,10 @@ export async function getIdea(boardId: string, ideaId: string): Promise<Idea | n
   return (rows[0] as Idea) ?? null;
 }
 
-/** Marks the idea as added to the calendar (first tap only) and returns it. */
+/**
+ * Records the first time this idea's .ics was opened (calendar_added_at; kept on later taps) and returns it.
+ * A website can't see whether the person then tapped Add in Calendar, so this means "opened", not "added".
+ */
 export async function markCalendarAdded(boardId: string, ideaId: string): Promise<Idea | null> {
   if (!UUID.test(ideaId)) return null;
   const rows = await db()`
