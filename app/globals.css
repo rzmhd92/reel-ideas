@@ -191,3 +191,387 @@ button.btn-main {
   border: 0;
   cursor: pointer;
 }
+
+/* ---------- Shared bits ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+button.btn-main:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn-secondary {
+  flex: none;
+  min-height: var(--tap-min);
+  padding: 0 16px;
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: var(--heading);
+  font: 600 15px/1 var(--font-body);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-secondary:active {
+  background: var(--surface);
+}
+
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 600 15px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  color: var(--heading);
+}
+
+.btn-secondary:focus-visible,
+.text-btn:focus-visible,
+.chip-toggle:focus-visible,
+.seg-btn:focus-visible,
+.input:focus-visible,
+.idea-reel:focus-visible,
+.card-link:focus-visible,
+.group-title:focus-visible {
+  outline: 2px solid var(--heading);
+  outline-offset: 2px;
+}
+
+/* ---------- Chips ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  background: transparent;
+  font: 500 15px/1 var(--font-body);
+}
+
+.chip-toggle {
+  min-height: var(--tap-min);
+  padding: 0 16px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chip-toggle[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.chips-static .chip {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+/* ---------- Form ---------- */
+
+.form-screen .page-title {
+  margin-top: 4px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  margin-top: -12px;
+}
+
+.form-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 0 32px;
+}
+
+.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  color: var(--heading);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.optional {
+  margin-left: 6px;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--heading);
+  font: 400 16px/1.2 var(--font-body); /* 16px stops iOS zooming in */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--muted);
+}
+
+.input:focus {
+  border-color: var(--text);
+  outline: none;
+}
+
+.input-invalid,
+.input-invalid:focus {
+  border-color: var(--danger);
+}
+
+.input-date {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.input-row .input-date {
+  margin-top: 0;
+}
+
+.input-date::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+.error {
+  margin: 8px 0 0;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.hint,
+.chosen-date {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.chosen-date {
+  color: var(--text);
+}
+
+.field-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.counter {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.seg-btn {
+  min-height: var(--tap-min);
+  padding: 0 6px;
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: var(--text);
+  font: 500 15px/1.1 var(--font-body);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.seg-btn[aria-pressed="true"] {
+  border-color: var(--heading);
+  background: var(--surface);
+  color: var(--heading);
+  font-weight: 600;
+}
+
+/* ---------- Board list ---------- */
+
+.board-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 24px;
+}
+
+.group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--heading);
+  letter-spacing: -0.02em;
+}
+
+.group-count {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.idea-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.idea-card:hover {
+  border-color: var(--chip-border);
+}
+
+.idea-twist {
+  color: var(--heading);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.idea-twist.is-empty {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* The whole card opens the idea; the Reel link sits above that layer */
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+.idea-date {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.idea-date.is-overdue {
+  color: var(--danger);
+}
+
+.idea-reel {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  margin: -10px 0 -12px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.idea-reel:hover {
+  color: var(--heading);
+}
+
+.group-made summary {
+  min-height: var(--tap-min);
+  margin-bottom: 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.group-made summary::-webkit-details-marker {
+  display: none;
+}
+
+.group-made summary::after {
+  content: "Show";
+  margin-left: auto;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.group-made[open] summary {
+  margin-bottom: 12px;
+}
+
+.group-made[open] summary::after {
+  content: "Hide";
+}
+
+/* Inter's contextual alternates turn "9x8" into "9×8"; links must show exactly what was typed */
+.input,
+.idea-reel {
+  font-feature-settings: "calt" 0;
+}
