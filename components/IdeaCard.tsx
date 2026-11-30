@@ -2,6 +2,7 @@ import Link from "next/link";
 import { formatDate } from "@/lib/dates";
 import { CAUGHT_EYE_LABEL } from "@/lib/ideas-shared";
 import type { Idea } from "@/lib/ideas";
+import { CalendarNote } from "./CalendarNote";
 import { shortReelLink } from "@/lib/reel-link";
 
 export function IdeaCard({ idea, boardId, today }: { idea: Idea; boardId: string; today: string }) {
@@ -23,6 +24,8 @@ export function IdeaCard({ idea, boardId, today }: { idea: Idea; boardId: string
       </Link>
 
       <p className={`idea-date${overdue ? " is-overdue" : ""}`}>Make by {formatDate(idea.make_by, today)}</p>
+
+      {idea.calendar_added_at && <CalendarNote />}
 
       <a className="idea-reel" href={idea.reel_url} target="_blank" rel="noopener noreferrer">
         {shortReelLink(idea.reel_url)}

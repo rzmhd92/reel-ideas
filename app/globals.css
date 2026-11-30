@@ -575,3 +575,88 @@ button.btn-main:disabled {
 .idea-reel {
   font-feature-settings: "calt" 0;
 }
+
+/* ---------- Idea screen ---------- */
+
+.idea-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 16px;
+}
+
+.idea-title {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.idea-title.is-empty {
+  color: var(--muted);
+}
+
+.idea-facts {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 16px;
+}
+
+.fact + .fact {
+  border-top: 1px solid var(--border);
+}
+
+.fact dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.fact dd {
+  margin: 0;
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.fact dd.is-overdue {
+  color: var(--danger);
+}
+
+.fact dd.is-muted {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.btn-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--tap-min);
+  text-decoration: none;
+}
+
+.idea-cal-note {
+  padding-bottom: 4px;
+}
+
+.cal-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cal-note svg {
+  flex: none;
+}

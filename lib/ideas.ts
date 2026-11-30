@@ -11,6 +11,7 @@ export type Idea = {
   make_by_preset: string;
   post_on: string | null;
   made_at: string | null;
+  calendar_added_at: string | null;
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -18,7 +19,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export async function listIdeas(boardId: string): Promise<Idea[]> {
   const rows = await db()`
     SELECT id, reel_url, caught_eye, twist, make_by::text AS make_by, make_by_preset,
-           post_on::text AS post_on, made_at::text AS made_at
+           post_on::text AS post_on, made_at::text AS made_at,
+           calendar_added_at::text AS calendar_added_at
     FROM ideas
     WHERE board_id = ${boardId}
     ORDER BY make_by ASC, created_at ASC`;
@@ -29,9 +31,22 @@ export async function getIdea(boardId: string, ideaId: string): Promise<Idea | n
   if (!UUID.test(ideaId)) return null;
   const rows = await db()`
     SELECT id, reel_url, caught_eye, twist, make_by::text AS make_by, make_by_preset,
-           post_on::text AS post_on, made_at::text AS made_at
+           post_on::text AS post_on, made_at::text AS made_at,
+           calendar_added_at::text AS calendar_added_at
     FROM ideas
     WHERE board_id = ${boardId} AND id = ${ideaId}`;
+  return (rows[0] as Idea) ?? null;
+}
+
+/** Marks the idea as added to the calendar (first tap only) and returns it. */
+export async function markCalendarAdded(boardId: string, ideaId: string): Promise<Idea | null> {
+  if (!UUID.test(ideaId)) return null;
+  const rows = await db()`
+    UPDATE ideas SET calendar_added_at = COALESCE(calendar_added_at, now())
+    WHERE board_id = ${boardId} AND id = ${ideaId}
+    RETURNING id, reel_url, caught_eye, twist, make_by::text AS make_by, make_by_preset,
+              post_on::text AS post_on, made_at::text AS made_at,
+              calendar_added_at::text AS calendar_added_at`;
   return (rows[0] as Idea) ?? null;
 }
 

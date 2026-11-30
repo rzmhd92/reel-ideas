@@ -1,0 +1,11 @@
+/** Small "In your calendar" note, shown once the idea has been added. */
+export function CalendarNote() {
+  return (
+    <p className="cal-note">
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      In your calendar
+    </p>
+  );
+}
