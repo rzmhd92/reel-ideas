@@ -643,6 +643,29 @@ button.btn-main:disabled {
   text-decoration: none;
 }
 
+/* Small grey text link under the calendar button (the other calendar option) */
+.cal-alt-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cal-alt-link:hover {
+  color: var(--text);
+}
+
+.cal-alt-link:focus-visible {
+  outline: 2px solid var(--heading);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
 .idea-cal-note {
   padding-bottom: 4px;
 }

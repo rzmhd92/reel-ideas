@@ -1,7 +1,9 @@
+import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { boardExists } from "@/lib/boards";
 import { formatDate, todayIST } from "@/lib/dates";
+import { isIOSDevice } from "@/lib/device";
 import { CAUGHT_EYE_LABEL } from "@/lib/ideas-shared";
 import { getIdea } from "@/lib/ideas";
 import { setMade } from "@/app/actions";
@@ -27,6 +29,7 @@ export default async function IdeaPage({ params }: { params: Promise<{ id: strin
 
   const today = todayIST();
   const overdue = !idea.made_at && idea.make_by < today;
+  const ios = isIOSDevice((await headers()).get("user-agent"));
 
   return (
     <main className="screen">
@@ -88,7 +91,12 @@ export default async function IdeaPage({ params }: { params: Promise<{ id: strin
         </div>
       </article>
 
-      <AddToCalendar href={`/b/${id}/i/${idea.id}/calendar.ics`} opened={idea.calendar_added_at !== null} />
+      <AddToCalendar
+        icsHref={`/b/${id}/i/${idea.id}/calendar.ics`}
+        googleHref={`/b/${id}/i/${idea.id}/google`}
+        opened={idea.calendar_added_at !== null}
+        ios={ios}
+      />
     </main>
   );
 }
