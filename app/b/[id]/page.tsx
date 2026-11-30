@@ -9,6 +9,7 @@ import { GROUPS, GROUP_LABEL, groupIdeas, listIdeas } from "@/lib/ideas";
 import { IdeaCard } from "@/components/IdeaCard";
 import { Landing } from "@/components/Landing";
 import { RememberBoard } from "@/components/RememberBoard";
+import { SaveBoardLink } from "@/components/SaveBoardLink";
 
 export default async function BoardPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -23,23 +24,18 @@ export default async function BoardPage({ params }: { params: Promise<{ id: stri
   const host = hdrs.get("x-forwarded-host") ?? hdrs.get("host") ?? "";
   const proto = hdrs.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const boardUrl = `${proto}://${host}/b/${id}`;
-  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`My ${APP_NAME} board: ${boardUrl}`)}`;
 
   return (
     <main className="screen">
       {remembered !== id && <RememberBoard id={id} />}
       <header className="board-header">
         <div className="board-header-row">
-          {ideas.length === 0 ? (
-            <Image src="/wordmark.png" alt={APP_NAME} width={150} height={50} priority className="wordmark" />
-          ) : (
-            <p className="app-name">{APP_NAME}</p>
-          )}
-          <a className="btn-secondary btn-small" href={whatsappHref} target="_blank" rel="noopener noreferrer">
-            Send my board link
-          </a>
+          <Image src="/wordmark.png" alt={APP_NAME} width={150} height={50} priority className="wordmark" />
+          <SaveBoardLink url={boardUrl} title={`My ${APP_NAME} board`} />
         </div>
-        <p className="board-link-hint">Save this link — it&apos;s the only way back to your board on another device.</p>
+        <p className="board-link-hint">
+          Save it to Notes or send it to yourself — it&apos;s the only way back to your board on another device.
+        </p>
       </header>
 
       {ideas.length === 0 ? (

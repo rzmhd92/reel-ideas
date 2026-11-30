@@ -753,9 +753,21 @@ button.btn-main:disabled {
 
 .board-header-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+/* Button sits in the header row; the fallback link box wraps onto its own full-width line */
+.save-link {
+  display: contents;
+}
+
+.save-link-field {
+  flex-basis: 100%;
+  min-height: var(--tap-min);
+  font-size: 14px;
 }
 
 .btn-small {
