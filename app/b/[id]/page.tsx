@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { APP_NAME } from "@/app/config";
 import { BOARD_COOKIE, boardExists } from "@/lib/boards";
@@ -14,19 +14,33 @@ export default async function BoardPage({ params }: { params: Promise<{ id: stri
   const { id } = await params;
   if (!(await boardExists(id))) notFound();
 
-  const [ideas, jar] = await Promise.all([listIdeas(id), cookies()]);
+  const [ideas, jar, hdrs] = await Promise.all([listIdeas(id), cookies(), headers()]);
   const remembered = jar.get(BOARD_COOKIE)?.value;
   const dates = presetDates();
   const groups = groupIdeas(ideas, dates);
 
+  // Full board URL for the WhatsApp message, using the address this page was opened on.
+  const host = hdrs.get("x-forwarded-host") ?? hdrs.get("host") ?? "";
+  const proto = hdrs.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+  const boardUrl = `${proto}://${host}/b/${id}`;
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`My ${APP_NAME} board: ${boardUrl}`)}`;
+
   return (
     <main className="screen">
       {remembered !== id && <RememberBoard id={id} />}
-      {ideas.length === 0 ? (
-        <Image src="/wordmark.png" alt={APP_NAME} width={150} height={50} priority className="wordmark" />
-      ) : (
-        <p className="app-name">{APP_NAME}</p>
-      )}
+      <header className="board-header">
+        <div className="board-header-row">
+          {ideas.length === 0 ? (
+            <Image src="/wordmark.png" alt={APP_NAME} width={150} height={50} priority className="wordmark" />
+          ) : (
+            <p className="app-name">{APP_NAME}</p>
+          )}
+          <a className="btn-secondary btn-small" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+            Send my board link
+          </a>
+        </div>
+        <p className="board-link-hint">Save this link — it&apos;s the only way back to your board on another device.</p>
+      </header>
 
       {ideas.length === 0 ? (
         <Landing />
