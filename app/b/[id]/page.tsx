@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
@@ -21,7 +22,11 @@ export default async function BoardPage({ params }: { params: Promise<{ id: stri
   return (
     <main className="screen">
       {remembered !== id && <RememberBoard id={id} />}
-      <p className="app-name">{APP_NAME}</p>
+      {ideas.length === 0 ? (
+        <Image src="/wordmark.png" alt={APP_NAME} width={150} height={50} priority className="wordmark" />
+      ) : (
+        <p className="app-name">{APP_NAME}</p>
+      )}
 
       {ideas.length === 0 ? (
         <Landing />

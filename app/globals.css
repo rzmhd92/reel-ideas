@@ -660,3 +660,12 @@ button.btn-main:disabled {
 .cal-note svg {
   flex: none;
 }
+
+/* Sparkdrop wordmark on the landing page */
+.wordmark {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin-left: -13px; /* the image has built-in padding; line the drop up with the headline */
+  mix-blend-mode: lighten; /* its near-black background (#0A0A0A) disappears into the page background */
+}
