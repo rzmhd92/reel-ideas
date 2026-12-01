@@ -19,7 +19,12 @@ export function IdeaCard({ idea, boardId, today }: { idea: Idea; boardId: string
         </ul>
       )}
 
-      <Link href={`/b/${boardId}/i/${idea.id}`} className={`idea-twist card-link${idea.twist ? "" : " is-empty"}`}>
+      {/* Stretched link: its ::after covers the whole card, so a tap anywhere opens the idea. */}
+      <Link
+        href={`/b/${boardId}/i/${idea.id}`}
+        className={`idea-twist card-link${idea.twist ? "" : " is-empty"}`}
+        aria-label={idea.twist ? undefined : "Open idea"}
+      >
         {idea.twist ?? "No twist yet"}
       </Link>
 
@@ -27,9 +32,14 @@ export function IdeaCard({ idea, boardId, today }: { idea: Idea; boardId: string
 
       {idea.calendar_added_at && <CalendarNote />}
 
-      <a className="idea-reel" href={idea.reel_url} target="_blank" rel="noopener noreferrer">
-        {shortReelLink(idea.reel_url)}
-      </a>
+      <div className="idea-card-foot">
+        <a className="idea-reel" href={idea.reel_url} target="_blank" rel="noopener noreferrer">
+          {shortReelLink(idea.reel_url)}
+        </a>
+        <span className="card-open" aria-hidden="true">
+          Open ›
+        </span>
+      </div>
     </article>
   );
 }

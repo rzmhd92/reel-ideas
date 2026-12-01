@@ -542,6 +542,56 @@ button.btn-main:disabled {
   color: var(--heading);
 }
 
+/* Reel link (left, above the card overlay) + "Open ›" cue (right, under it, so tapping it opens the idea) */
+.idea-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-open {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.idea-card:hover .card-open {
+  color: var(--text);
+}
+
+/* ---------- Loading skeletons (loading.tsx) ---------- */
+
+.skel {
+  display: block;
+  background: var(--surface);
+  border-radius: 8px;
+  animation: skel-pulse 1.2s ease-in-out infinite alternate;
+}
+
+.skel-line { height: 14px; }
+.skel-title { height: 30px; width: 80%; }
+.skel-block { height: 112px; border-radius: var(--radius-card); border: 1px solid var(--border); }
+.skel-field { height: var(--tap-min); border-radius: 12px; }
+.skel-btn { height: var(--tap-min); border-radius: var(--radius-card); }
+.skel-btn-main { height: var(--btn-main-height); border-radius: var(--radius-card); }
+
+.skel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@keyframes skel-pulse {
+  from { opacity: 1; }
+  to { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skel { animation: none; }
+}
+
 .group-made summary {
   min-height: var(--tap-min);
   margin-bottom: 0;
