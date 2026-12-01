@@ -4,7 +4,7 @@ Hand this to Claude Code / Anti-Gravity. Decisions #3–#10 in the tracker. Guid
 
 1. User and problem [6, 7, 10]
 
-A small travel creator who makes Reels on their iPhone struggles to turn saved Reels into their own posts because the Reel, their twist on it and when to make it live in three different places, or nowhere. Today they save Reels to an Instagram folder and jot one-line ideas in Notes, then make only a handful (Arjun: 4–5 of ~190 in 3 months) and often can't find the Reel or remember why they saved it. My product lets them paste a Reel link, tap what caught their eye, add their twist and pick a make-by date, then add it to their phone calendar in one tap, in a few steps.
+A small travel creator who makes Reels on their iPhone struggles to turn saved Reels into their own posts because the Reel, their twist on it and when to make it live in three different places, or nowhere. Today they save Reels to an Instagram folder and jot one-line ideas in Notes, then make only a handful (Arjun: 4–5 of ~190 in 3 months) and often can't find the Reel or remember why they saved it. My product lets them paste a Reel link, tap what caught their eye, add their twist and pick a make-by date, then add it to their phone calendar in one tap.
 
 One user: small travel creator, iPhone, Instagram Reels. Nobody else has to act — no other side [11 Q3, 19].
 
