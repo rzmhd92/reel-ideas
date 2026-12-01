@@ -1,7 +1,7 @@
 const STEPS = [
   "Paste a Reel link",
   "Tap what caught your eye + add your twist",
-  "Pick a make-by date — it goes into your calendar",
+  "Pick a make-by date, then add it to your calendar in one tap",
 ];
 
 /** Empty Board: what this is and how it works. */

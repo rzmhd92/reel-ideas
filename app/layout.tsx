@@ -12,7 +12,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: `${APP_NAME} — turn saved Reels into Reels you make`,
+  title: `${APP_NAME} — turn saved Reels into Reels you actually make`,
   description: "Turn saved Reels into Reels you actually make.",
   icons: {
     icon: [{ url: "/favicon.ico", sizes: "32x32" }],

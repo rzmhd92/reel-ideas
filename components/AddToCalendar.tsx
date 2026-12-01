@@ -50,7 +50,7 @@ export function AddToCalendar({
         {justSaved && !done && (
           <p className="saved-note" role="status">
             <CheckIcon />
-            <span>Saved to your board. One more step: add it to your calendar.</span>
+            <span>Saved to your board. Want a reminder? Add it to your calendar.</span>
           </p>
         )}
         {ios ? (

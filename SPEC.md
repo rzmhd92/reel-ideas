@@ -1,4 +1,4 @@
-One-page spec — v1 (approved Sun 29 Nov; visual + landing added 19:15) · name TBD
+One-page spec — v1 (approved Sun 29 Nov; visual + landing added 19:15) · Sparkdrop
 
 Hand this to Claude Code / Anti-Gravity. Decisions #3–#10 in the tracker. Guide slides in brackets.
 
