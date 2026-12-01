@@ -11,8 +11,15 @@ import { AddToCalendar } from "@/components/AddToCalendar";
 import { DeleteIdea } from "@/components/DeleteIdea";
 import { PendingButton } from "@/components/PendingButton";
 
-export default async function IdeaPage({ params }: { params: Promise<{ id: string; ideaId: string }> }) {
+export default async function IdeaPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string; ideaId: string }>;
+  searchParams: Promise<{ saved?: string | string[] }>;
+}) {
   const { id, ideaId } = await params;
+  const justSaved = (await searchParams).saved === "1";
   if (!(await boardExists(id))) notFound();
   const idea = await getIdea(id, ideaId);
 
@@ -96,6 +103,7 @@ export default async function IdeaPage({ params }: { params: Promise<{ id: strin
         googleHref={`/b/${id}/i/${idea.id}/google`}
         opened={idea.calendar_added_at !== null}
         ios={ios}
+        justSaved={justSaved}
       />
     </main>
   );

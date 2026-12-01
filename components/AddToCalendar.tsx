@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarNote } from "./CalendarNote";
+import { CalendarNote, CheckIcon } from "./CalendarNote";
 
 /**
  * One main button + one small text link, chosen on the server from the User-Agent (no flicker):
@@ -17,29 +17,42 @@ import { CalendarNote } from "./CalendarNote";
  *
  * The only client work is a local state flip that shows the note. It adds a sibling element
  * and never remounts the links, so the browser's navigation carries on untouched.
+ *
+ * justSaved (arrived from Save on Add a Reel, ?saved=1): until the calendar is opened, a
+ * "Saved… one more step" line sits right above the main button, inside the sticky bar so it is
+ * always on screen. The same tap flip removes it (another sibling; the links stay put).
  */
 export function AddToCalendar({
   icsHref,
   googleHref,
   opened,
   ios,
+  justSaved = false,
 }: {
   icsHref: string;
   googleHref: string;
   opened: boolean;
   ios: boolean;
+  justSaved?: boolean;
 }) {
   const [tapped, setTapped] = useState(false);
   const onTap = () => setTapped(true);
+  const done = opened || tapped;
 
   return (
     <>
-      {(opened || tapped) && (
+      {done && (
         <div className="idea-cal-note">
           <CalendarNote />
         </div>
       )}
       <div className="bottom-bar">
+        {justSaved && !done && (
+          <p className="saved-note" role="status">
+            <CheckIcon />
+            <span>Saved to your board. One more step: add it to your calendar.</span>
+          </p>
+        )}
         {ios ? (
           <>
             <a href={icsHref} className="btn-main" onClick={onTap}>

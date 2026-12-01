@@ -666,6 +666,23 @@ button.btn-main:disabled {
   border-radius: 6px;
 }
 
+/* "Saved to your board. One more step…" right above the calendar button, after Save on Add a Reel */
+.saved-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.saved-note svg {
+  flex: none;
+  margin-top: 3px;
+}
+
 .idea-cal-note {
   padding-bottom: 4px;
 }

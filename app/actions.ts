@@ -111,7 +111,11 @@ export async function saveIdea(_prev: SaveIdeaState, formData: FormData): Promis
     RETURNING id`;
   if (rows.length === 0) return { errors: { form: "Board not found." } };
 
-  redirect(`/b/${boardId}`);
+  // Straight to the new idea so the calendar step is the next thing they see. replace: Back goes
+  // to the board, not to the filled-in Add form. revalidatePath drops the phone's cached copy of
+  // the board so Back shows the new idea.
+  revalidatePath(`/b/${boardId}`);
+  redirect(`/b/${boardId}/i/${rows[0].id}?saved=1`, RedirectType.replace);
 }
 
 /** Validates and saves changes to an idea (created_at kept, updated_at set), then returns to it. */
